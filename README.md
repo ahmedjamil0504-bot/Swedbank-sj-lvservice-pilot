@@ -1,32 +1,48 @@
 # Swedbank självservice – pilot
 
-En statisk webbplats med `index.html`, `styles.css`, `content.js`, `app.js`, `qrcode.js` och en lokal logotypbild. Publicera filerna i roten på GitHub-repot och aktivera GitHub Pages för grenen `main`, mappen `/ (root)`.
+Statisk webbplats för en självserviceterminal. Kunden övar på stora, tydligt markerade illustrationer och utför ärendet på sin egen telefon. Illustrationerna efterliknar Swedbank Privat men är inte skärmbilder eller en fungerande bankapp. Inga kontonummer, namn, kortnummer eller andra personuppgifter finns i illustrationerna.
 
-## Ändra innehållet
+## Starta och uppdatera
 
-Öppna `content.js` i en textredigerare. Där finns alla guider, texter och länkar. Spara och ladda upp den ändrade filen till samma plats i GitHub. Uppdatera sidan i webbläsaren.
+Öppna `index.html` i webbläsaren eller lägg alla filer i samma mapp på en webbserver. Redigera ärenden, steg, menytexter och genvägar i `content.js`. Översättningar finns i `i18n.js`. Färger och illustrationernas utseende finns i `styles.css`. `app.js` hanterar flödet, `qrcode.js` genererar QR-koder lokalt utan extern tjänst.
 
-## App-länken och QR-koden
+## Åtta ärenden
 
-QR-koden pekar nu på Swedbanks officiella sida om mobilbanken. Där finns länkar till appen i App Store och Google Play. Den pekar inte på pilotens startsida. En verifierad universallänk som öppnar Swedbank Privat direkt på både iPhone och Android saknas. När appteamet ger er en sådan: byt värdet `appUrl` i `content.js`. QR-koden uppdateras automatiskt. Testa sedan båda mobiltyperna.
+1. Skaffa Mobilt BankID
+2. Skaffa Swish
+3. Betala en räkning
+4. Göra en överföring
+5. Beställ kontoutdrag
+6. Spärra och ersätt bankkort
+7. Ändra beloppsgräns för överföringar
+8. Skicka mötesförfrågan
 
-## Bilder
+Varje ärende visar alla steg i guidens nederkant. Genvägar visas bara där en möjlig länk finns: BankID, Kort, Säkerhet för överföringar och Mötesförfrågan. Efter skanning kan kunden gå direkt till det steg där länken är tänkt att landa, men kan alltid gå tillbaka och se hela den manuella vägen. Betalning, överföring och kontoutdrag använder inte de länkar som tidigare inte fungerade. Swish saknar specifik genväg. **Ingen appdjuplänk är härmed verifierad i produktion.** Kontrollera varje QR på iPhone och Android efter inloggning innan piloten ställs ut.
 
-Illustrationerna är markerade **TILLFÄLLIG ILLUSTRATION · INGEN SKÄRMBILD**. Ersätt först när ni har godkända bilder från den riktiga appen och har kontrollerat varje steg mot aktuell appversion. Logotypbilden har hämtats från Swedbanks offentliga logotypsida; stäm av intern tillåtelse innan extern publicering.
+## Skärmar, språk och animationer
 
-## Hjälp och omdömen
+Skärmarna är HTML-illustrationer med en markerad knapp för varje steg. Inga originalskärmbilder eller privata uppgifter läggs i repo eller ZIP. Animerade instruktioner för QR-skanning och val i appen spelas direkt i webbläsaren; de kan pausas och följer inställningen för reducerad rörelse. Guiden har text på svenska, engelska, arabiska, somaliska, persiska och spanska. Knappnamnen i telefonillustrationen förblir på svenska för att matcha appens svenska menyer. Översättningarna ska granskas av banken och språkgranskare före kunddrift. Uppläsning av det aktuella steget använder webbläsarens talsyntes när den finns.
 
-”Be om hjälp” tänder en tydlig signal på **den skärm där knappen trycks** tills den stängs. Det finns ingen notifiering till personalens andra enheter.
+## Öppna frågor före kunddrift
 
-Stjärnor och kommentarer sparas i `localStorage` i **just denna webbläsare**. Administratören kan öppna `index.html?admin=1` på terminalen (på GitHub Pages: lägg till `?admin=1` till sidans URL) och ladda ner CSV. Använd en godkänd serverlösning om omdömen ska samlas centralt, skyddas med inloggning eller behållas mellan enheter. Uppmana kunderna att inte ange personuppgifter i kommentaren.
+- Appteamet behöver bekräfta de fyra genvägarna och deras landningsvyer, samt vilka alternativ som visas efter inloggning.
+- För mötesförfrågan visar underlaget första formulärvyn men ingen bekräftad manuell menyväg eller full fortsättning. Guiden anger därför att kunden ska be en medarbetare visa vägen om länken inte fungerar.
+- BankID kan kräva olika identifieringssätt. Guiden visar ett exempel med svensk ID-handling och berättar att andra alternativ kan förekomma.
+- Bankkort är avgränsat till bankkort, eftersom kreditkort kan kräva spärr via telefon.
+- Betalnings- och överföringsvyerna är vägledande illustrationer baserade på Swedbanks dokumenterade flöden; jämför med appversionen som används på kontoret.
+- Kontoutdraget i Eriks material beställs via Du → Beställ dokument → Kontoutdrag och levereras till Meddelanden enligt tiden i appen.
 
-## Källor för guiderna
+## Hjälp och feedback
+
+”Be om hjälp” tänder en stor signal på terminalen, men skickar ingen notifiering till personalens telefon. Kunden kan markera att ärendet blev löst, ge stjärnor och skriva en kort kommentar. Feedback sparas bara lokalt i terminalens webbläsare. Öppna `?admin=1` på samma terminal för att ladda ned CSV; denna vy har ingen inloggning och ska inte användas som central bankanalys. Uppmana kunder att inte skriva personuppgifter.
+
+## Källor att kontrollera vid uppdatering
 
 - https://www.swedbank.se/privat/digitala-tjanster/vara-appar.html
-- https://www.swedbank.se/privat/betala-och-overfora/swish.html
-- https://www.swedbank.se/privat/digitala-tjanster/mobilt-bankid.html
-- https://www.swedbank.se/privat/digitala-tjanster.html
-- https://www.swedbank.com/newsroom/logotype.html
+- https://www.swedbank.se/privat/betala-och-overfora/overforingar.html
+- https://www.swedbank.se/privat/betala-och-overfora/betala-rakningar-och-fakturor/internetbetalning.html
+- https://www.swedbank.se/privat/kort/sparra-kort.html
+- https://www.swedbank.se/privat/digitala-tjanster/mobilt-bankid/skaffa-mobilt-bankid-med-digital-id-kontroll.html
 - https://design.swedbankpay.com/v/3.4.2/docs/core/color/
 
-Detta är en konceptpilot. Appens menyer och tjänster kan ändras. Kunden ska alltid följa den faktiska appens instruktioner.
+Swedbank Pay-designguidens öppna färger ger vägledning för prototypen. Swedbanks interna varumärkesguide och godkännande av användning av logotyp behöver kontrolleras av banken innan kunddrift.
